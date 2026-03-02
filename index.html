@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>个人主页 | ICT 大模型与 Agent</title>
+    <style>
+      :root {
+        --bg: #f5f1e8;
+        --ink: #1f2a30;
+        --muted: #4d5d68;
+        --card: rgba(255, 255, 255, 0.68);
+        --line: #d6c9ad;
+        --accent: #0b7285;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        font-family: "Avenir Next", "PingFang SC", "Microsoft YaHei", sans-serif;
+        color: var(--ink);
+        background:
+          radial-gradient(circle at 10% 15%, #e7f4f6 0%, transparent 38%),
+          radial-gradient(circle at 88% 12%, #f5dbc4 0%, transparent 35%),
+          radial-gradient(circle at 80% 82%, #dbe9e3 0%, transparent 40%),
+          var(--bg);
+        min-height: 100vh;
+      }
+
+      .wrap {
+        max-width: 920px;
+        margin: 0 auto;
+        padding: 56px 20px 72px;
+      }
+
+      .hero {
+        opacity: 0;
+        transform: translateY(18px);
+        animation: rise 0.8s ease forwards;
+      }
+
+      h1 {
+        margin: 0;
+        font-family: "Baskerville", "Songti SC", serif;
+        font-size: clamp(2rem, 5vw, 3.4rem);
+        line-height: 1.15;
+        letter-spacing: 0.02em;
+      }
+
+      .lead {
+        margin-top: 14px;
+        max-width: 700px;
+        font-size: 1.06rem;
+        color: var(--muted);
+        line-height: 1.8;
+      }
+
+      .tag {
+        display: inline-block;
+        margin-top: 24px;
+        padding: 8px 14px;
+        border-radius: 999px;
+        border: 1px solid var(--line);
+        background: rgba(255, 255, 255, 0.5);
+        color: #264653;
+        font-size: 0.9rem;
+      }
+
+      .timeline {
+        margin-top: 40px;
+        display: grid;
+        gap: 14px;
+      }
+
+      .item {
+        display: grid;
+        grid-template-columns: 150px 1fr;
+        gap: 16px;
+        align-items: start;
+        padding: 16px;
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        background: var(--card);
+        backdrop-filter: blur(8px);
+        opacity: 0;
+        transform: translateY(14px);
+        animation: rise 0.65s ease forwards;
+      }
+
+      .item:nth-child(1) {
+        animation-delay: 0.15s;
+      }
+
+      .item:nth-child(2) {
+        animation-delay: 0.25s;
+      }
+
+      .item:nth-child(3) {
+        animation-delay: 0.35s;
+      }
+
+      .years {
+        color: var(--accent);
+        font-weight: 700;
+        font-size: 0.95rem;
+        letter-spacing: 0.06em;
+      }
+
+      .content h2 {
+        margin: 0;
+        font-size: 1.06rem;
+      }
+
+      .content p {
+        margin: 8px 0 0;
+        color: var(--muted);
+        line-height: 1.65;
+      }
+
+      .focus {
+        margin-top: 24px;
+        padding: 18px;
+        border-left: 4px solid var(--accent);
+        background: rgba(255, 255, 255, 0.62);
+        border-radius: 0 12px 12px 0;
+      }
+
+      .focus strong {
+        display: block;
+        margin-bottom: 7px;
+        font-size: 1rem;
+      }
+
+      .focus p {
+        margin: 0;
+        color: var(--muted);
+        line-height: 1.7;
+      }
+
+      @keyframes rise {
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      @media (max-width: 640px) {
+        .item {
+          grid-template-columns: 1fr;
+          gap: 10px;
+        }
+
+        .years {
+          font-size: 0.9rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="wrap">
+      <section class="hero">
+        <h1>你好，我专注于 ICT 领域的大模型后训练与 Agent 研发</h1>
+        <p class="lead">
+          过去几年，我沿着“电子信息基础能力 → 国际化工程训练 → 产业级 AI 落地”的路径持续深耕，
+          目前在华为从事 ICT 场景下的大模型后训练和 Agent 系统研发工作。
+        </p>
+        <span class="tag">LLM Post-Training · Agent Engineering · ICT</span>
+      </section>
+
+      <section class="timeline" aria-label="教育与职业经历">
+        <article class="item">
+          <div class="years">2017 - 2021</div>
+          <div class="content">
+            <h2>电子科技大学</h2>
+            <p>完成电子信息相关系统性学习，建立通信、计算与工程实践的技术基础。</p>
+          </div>
+        </article>
+
+        <article class="item">
+          <div class="years">2021 - 2023</div>
+          <div class="content">
+            <h2>佐治亚理工学院</h2>
+            <p>进一步强化算法、系统与科研方法，形成跨学科问题建模与解决能力。</p>
+          </div>
+        </article>
+
+        <article class="item">
+          <div class="years">2023 - 2026</div>
+          <div class="content">
+            <h2>华为公司</h2>
+            <p>聚焦 ICT 行业大模型后训练、推理优化与 Agent 研发，推进模型能力向真实业务场景转化。</p>
+          </div>
+        </article>
+      </section>
+
+      <section class="focus">
+        <strong>当前研究重点</strong>
+        <p>
+          在 ICT 领域中，围绕数据构建、后训练策略、评测体系与 Agent 编排进行端到端探索，目标是提升复杂任务下的稳定性、可控性和工程可用性。
+        </p>
+      </section>
+    </main>
+  </body>
+</html>
